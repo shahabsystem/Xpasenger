@@ -103,7 +103,7 @@
                         android:inputType="number"
                         android:text="1"
                         android:textColor="@color/text_primary"
-                        android:hintTextColor="@color/text_secondary" />
+                        android:textColorHint="@color/text_secondary" />
                     <TextView
                         android:id="@+id/textView"
                         android:layout_width="match_parent"

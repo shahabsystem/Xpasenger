@@ -1,89 +1,59 @@
-# فیک‌تراولر (FakeTraveler)
+# FakeTraveler
+<img alt="Logo" src="fastlane/metadata/android/en-US/images/icon.png" width="80" />
 
-`<img alt="لوگوی برنامه" src="fastlane/metadata/android/en-US/images/icon.png" width="80" />`{=html}
+Fake where your phone is located (Mock location for Android).
 
-**موقعیت مکانی گوشی‌تان را به‌صورت آزمایشی تغییر دهید (موقعیت مکانی جعلی
-در اندروید).**
+Sometimes you need to fake the location of your device (for privacy or to test an app). Fake Traveler provides you a map to select the location where you want your phone to be.
 
-گاهی برای حفظ حریم خصوصی یا آزمایش یک برنامه، لازم است موقعیت مکانی
-دستگاهتان را به‌صورت آزمایشی تغییر دهید. فیک‌تراولر (FakeTraveler) نقشه‌ای
-در اختیار شما قرار می‌دهد تا محل دلخواهتان را روی آن انتخاب کنید و موقعیت
-مکانی گوشی را روی همان نقطه تنظیم کنید.
+<a href="https://f-droid.org/app/cl.coders.faketraveler"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="100"></a>
 
-`<a href="https://f-droid.org/app/cl.coders.faketraveler">`{=html}`<img src="https://f-droid.org/badge/get-it-on.png" alt="دریافت از F-Droid" height="100">`{=html}`</a>`{=html}
 
-## برنامه چگونه کار می‌کند؟
+## How does it work?
 
-روی نقطه‌ای از نقشه که می‌خواهید موقعیت گوشی روی آن قرار بگیرد، چند لحظه
-لمس کنید؛ یا مقدار عرض و طول جغرافیایی را به‌صورت دستی وارد کنید. سپس
-دکمهٔ **اعمال (Apply)** را بزنید.
+Long press in the map where you want to be located or type the latitude and longitude, and tap the Apply button. Tapping the gear (⚙) button (formerly the "..." button) will show two settings to mock the location over a period of time. 
 
-با لمس دکمهٔ چرخ‌دنده (⚙) ــ که پیش‌تر با دکمهٔ «...» نمایش داده می‌شد ــ
-وارد بخش تنظیمات می‌شوید. در این بخش می‌توانید دو گزینهٔ مربوط به شبیه‌سازی
-موقعیت مکانی در بازهٔ زمانی مشخص را تنظیم کنید.
+<div style="display:flex;">
+<img alt="Main screen of the app" src="screenshots/map.png" width="30%">
+<img alt="Main screen of the app in dark mode" src="screenshots/dark_mode.png" width="30%">
+<img alt="Settings section of the app" src="screenshots/settings.png" width="30%">
+</div>
 
-::: {style="display:flex;"}
-`<img alt="صفحه اصلی برنامه" src="screenshots/map.png" width="30%">`{=html}
-`<img alt="صفحه اصلی برنامه در حالت تاریک" src="screenshots/dark_mode.png" width="30%">`{=html}
-`<img alt="بخش تنظیمات برنامه" src="screenshots/settings.png" width="30%">`{=html}
-:::
+### Notes
 
-### نکته‌های مهم
+If your reported location appears to bounce from one location to another or is otherwise unstable, you
+may want to go to system **Settings**, and in **Location services**, disable **Wi-Fi scanning** and
+**Bluetooth scanning** as these alternate location providers may compete with the GPS location data
+you are mocking.
 
-اگر موقعیت مکانی گزارش‌شده مدام بین چند نقطه جابه‌جا می‌شود یا ثبات ندارد،
-ممکن است لازم باشد از بخش **تنظیمات گوشی** وارد قسمت **خدمات مکان‌یابی
-(Location services)** شوید و گزینه‌های **جست‌وجوی شبکه‌های Wi-Fi (Wi-Fi
-scanning)** و **جست‌وجوی بلوتوث (Bluetooth scanning)** را غیرفعال کنید.
+## Requirements?
 
-این سرویس‌ها ممکن است با داده‌های موقعیت مکانی GPS که برنامه به‌صورت
-آزمایشی تنظیم کرده است تداخل داشته باشند.
+In order to work, you need to allow Fake Traveler to mock locations. You have to [enable Developer options](https://developer.android.com/studio/debug/dev-options?hl=en-419) and select this app in "Settings/System/Developer options/Select mock location app" option.
 
-## پیش‌نیازها و راه‌اندازی
+<div style="display:flex;">
+<img alt="How to set up mock locations step 1" src="screenshots/mock_location_1.png" width="30%">
+<img alt="How to set up mock locations step 2" src="screenshots/mock_location_2.png" width="30%">
+</div>
 
-برای استفاده از برنامه، باید به FakeTraveler اجازه دهید موقعیت مکانی
-دستگاه را به‌صورت آزمایشی تغییر دهد.
 
-برای این کار:
+## Changelogs
 
-1.  ابتدا **گزینه‌های برنامه‌نویس (Developer options)** را در گوشی فعال
-    کنید.
-2.  وارد مسیر **تنظیمات ← سیستم ← گزینه‌های برنامه‌نویس** شوید.
-3.  گزینهٔ **انتخاب برنامهٔ موقعیت مکانی آزمایشی (Select mock location
-    app)** را پیدا کنید.
-4.  برنامهٔ **FakeTraveler** را از فهرست انتخاب کنید.
+See fastlane/metadata/android/en-US/changelogs/
 
-[راهنمای فعال‌سازی گزینه‌های برنامه‌نویس در
-اندروید](https://developer.android.com/studio/debug/dev-options?hl=en-419)
 
-::: {style="display:flex;"}
-`<img alt="مرحله اول تنظیم موقعیت مکانی آزمایشی" src="screenshots/mock_location_1.png" width="30%">`{=html}
-`<img alt="مرحله دوم تنظیم موقعیت مکانی آزمایشی" src="screenshots/mock_location_2.png" width="30%">`{=html}
-:::
+## License
+Copyright © 2018 Matías Castillo Felmer
 
-## فهرست تغییرات
+> This program is free software: you can redistribute it and/or modify
+> it under the terms of the GNU General Public License as published by
+> the Free Software Foundation, either version 3 of the License, or
+> (at your option) any later version.
+> 
+> This program is distributed in the hope that it will be useful,
+> but WITHOUT ANY WARRANTY; without even the implied warranty of
+> MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> GNU General Public License for more details.
+> 
+> You should have received a copy of the GNU General Public License
+> along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-برای مشاهدهٔ جزئیات نسخه‌ها و تغییرات هر نسخه، به پوشهٔ زیر مراجعه کنید:
-
-`fastlane/metadata/android/en-US/changelogs/`
-
-## مجوز
-
-حق نشر © ۲۰۱۸، Matías Castillo Felmer
-
-این برنامه یک نرم‌افزار آزاد است. شما می‌توانید آن را مطابق مفاد **مجوز
-عمومی همگانی گنو (GNU GPL)**، نسخهٔ ۳ یا (به انتخاب خودتان) نسخه‌های بعدی،
-بازتوزیع یا تغییر دهید.
-
-این برنامه با این امید منتشر شده است که برای شما مفید باشد؛ اما **بدون
-هیچ‌گونه ضمانتی** ارائه می‌شود. از جمله، هیچ ضمانتی دربارهٔ قابلیت فروش یا
-مناسب‌بودن آن برای هدفی خاص وجود ندارد. برای اطلاع از جزئیات، متن کامل
-مجوز عمومی همگانی گنو را مطالعه کنید.
-
-باید یک نسخه از مجوز عمومی همگانی گنو همراه برنامه در اختیار شما قرار
-گرفته باشد. اگر چنین نیست، متن مجوز را از نشانی زیر ببینید:
-
-https://www.gnu.org/licenses/
-
-آیکون برنامه را
-[@ArtistDev44](https://portfolio-guillaume-renoult.vercel.app/) طراحی
-کرده است (با تشکر از ایشان؛ همچنین ببینید: #77).
+The launcher icon was created by [@ArtistDev44](https://portfolio-guillaume-renoult.vercel.app/) (see #77) - thank you very much for your work!
