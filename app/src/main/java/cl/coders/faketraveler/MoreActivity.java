@@ -6,6 +6,18 @@ import static cl.coders.faketraveler.SharedPrefsUtil.getDouble;
 import static cl.coders.faketraveler.SharedPrefsUtil.putDouble;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import com.google.android.material.card.MaterialCardView;
+import org.json.JSONObject;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
@@ -42,6 +54,7 @@ public class MoreActivity extends AppCompatActivity {
         });
 
         Context context = getApplicationContext();
+        loadRemoteBanner();
         SharedPreferences sharedPref = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
 
         TextView tvLeafletLicense = findViewById(R.id.tv_LeafletLicense);
@@ -227,4 +240,90 @@ public class MoreActivity extends AppCompatActivity {
         });
     }
 
-}
+
+    public void openCoffeeLink(View view) {
+        openExternal("https://coffeebede.com/shahabsystem");
+    }
+
+    public void openDonationLink(View view) {
+        openExternal("https://reymit.ir/shahabsystem");
+    }
+
+    private void openExternal(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            Log.w(MoreActivity.class.toString(), "No application can open link", e);
+        }
+    }
+
+    /**
+     * The ad is opt-in remotely. Any network, parsing, or WebView failure leaves
+     * the container hidden, so the settings screen remains usable offline.
+     */
+    private void loadRemoteBanner() {
+        Thread thread = new Thread(() -> {
+            HttpURLConnection configConnection = null;
+            HttpURLConnection bannerConnection = null;
+            try {
+                URL configUrl = new URL("https://raw.githubusercontent.com/shahabsystem/timegoo/main/timegoo-config.json");
+                configConnection = (HttpURLConnection) configUrl.openConnection();
+                configConnection.setConnectTimeout(4500);
+                configConnection.setReadTimeout(4500);
+                configConnection.setRequestMethod("GET");
+                configConnection.setUseCaches(false);
+                JSONObject config = new JSONObject(readFully(configConnection.getInputStream()));
+                if (!config.optBoolean("banner_enabled", false)) return;
+
+                String bannerUrl = config.optString("banner_html_url",
+                        "https://raw.githubusercontent.com/shahabsystem/timegoo/main/banner.html");
+                bannerConnection = (HttpURLConnection) new URL(bannerUrl).openConnection();
+                bannerConnection.setConnectTimeout(4500);
+                bannerConnection.setReadTimeout(4500);
+                bannerConnection.setRequestMethod("GET");
+                bannerConnection.setUseCaches(false);
+                String html = readFully(bannerConnection.getInputStream());
+
+                runOnUiThread(() -> {
+                    MaterialCardView container = findViewById(R.id.ad_container);
+                    WebView banner = findViewById(R.id.ad_webview);
+                    try {
+                        WebSettings settings = banner.getSettings();
+                        settings.setJavaScriptEnabled(true);
+                        settings.setDomStorageEnabled(false);
+                        settings.setAllowFileAccess(false);
+                        settings.setAllowContentAccess(false);
+                        banner.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+                        banner.loadDataWithBaseURL("https://raw.githubusercontent.com/",
+                                html, "text/html", "UTF-8", null);
+                        container.setVisibility(View.VISIBLE);
+                    } catch (Exception e) {
+                        container.setVisibility(View.GONE);
+                        Log.w(MoreActivity.class.toString(), "Could not render remote banner", e);
+                    }
+                });
+            } catch (Exception e) {
+                Log.i(MoreActivity.class.toString(), "Remote banner unavailable; keeping it hidden.", e);
+                runOnUiThread(() -> {
+                    View container = findViewById(R.id.ad_container);
+                    if (container != null) container.setVisibility(View.GONE);
+                });
+            } finally {
+                if (configConnection != null) configConnection.disconnect();
+                if (bannerConnection != null) bannerConnection.disconnect();
+            }
+        });
+        thread.setName("remote-banner-loader");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private String readFully(InputStream input) throws Exception {
+        try (InputStream in = input; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+            return out.toString(StandardCharsets.UTF_8.name());
+        }
+    }
+}\n
