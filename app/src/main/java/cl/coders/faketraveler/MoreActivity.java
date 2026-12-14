@@ -326,4 +326,4 @@ public class MoreActivity extends AppCompatActivity {
             return out.toString(StandardCharsets.UTF_8.name());
         }
     }
-}\n
+}

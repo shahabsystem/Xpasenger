@@ -1,6 +1,6 @@
-مسافر مجهول !(xpasenger)
+# فیک‌تراولر (FakeTraveler)
 
-
+`<img alt="لوگوی برنامه" src="fastlane/metadata/android/en-US/images/icon.png" width="80" />`{=html}
 
 **موقعیت مکانی گوشی‌تان را به‌صورت آزمایشی تغییر دهید (موقعیت مکانی جعلی
 در اندروید).**
@@ -10,7 +10,7 @@
 در اختیار شما قرار می‌دهد تا محل دلخواهتان را روی آن انتخاب کنید و موقعیت
 مکانی گوشی را روی همان نقطه تنظیم کنید.
 
-
+`<a href="https://f-droid.org/app/cl.coders.faketraveler">`{=html}`<img src="https://f-droid.org/badge/get-it-on.png" alt="دریافت از F-Droid" height="100">`{=html}`</a>`{=html}
 
 ## برنامه چگونه کار می‌کند؟
 
@@ -21,6 +21,12 @@
 با لمس دکمهٔ چرخ‌دنده (⚙) ــ که پیش‌تر با دکمهٔ «...» نمایش داده می‌شد ــ
 وارد بخش تنظیمات می‌شوید. در این بخش می‌توانید دو گزینهٔ مربوط به شبیه‌سازی
 موقعیت مکانی در بازهٔ زمانی مشخص را تنظیم کنید.
+
+::: {style="display:flex;"}
+`<img alt="صفحه اصلی برنامه" src="screenshots/map.png" width="30%">`{=html}
+`<img alt="صفحه اصلی برنامه در حالت تاریک" src="screenshots/dark_mode.png" width="30%">`{=html}
+`<img alt="بخش تنظیمات برنامه" src="screenshots/settings.png" width="30%">`{=html}
+:::
 
 ### نکته‌های مهم
 
@@ -49,9 +55,17 @@ scanning)** و **جست‌وجوی بلوتوث (Bluetooth scanning)** را غی
 [راهنمای فعال‌سازی گزینه‌های برنامه‌نویس در
 اندروید](https://developer.android.com/studio/debug/dev-options?hl=en-419)
 
+::: {style="display:flex;"}
+`<img alt="مرحله اول تنظیم موقعیت مکانی آزمایشی" src="screenshots/mock_location_1.png" width="30%">`{=html}
+`<img alt="مرحله دوم تنظیم موقعیت مکانی آزمایشی" src="screenshots/mock_location_2.png" width="30%">`{=html}
+:::
+
 ## فهرست تغییرات
 
-برای مشاهدهٔ جزئیات نسخه‌ها و تغییرات هر نسخه، به پوشهٔ زیر مراجعه کنید
+برای مشاهدهٔ جزئیات نسخه‌ها و تغییرات هر نسخه، به پوشهٔ زیر مراجعه کنید:
+
+`fastlane/metadata/android/en-US/changelogs/`
+
 ## مجوز
 
 حق نشر © ۲۰۱۸، Matías Castillo Felmer
@@ -72,4 +86,4 @@ https://www.gnu.org/licenses/
 
 آیکون برنامه را
 [@ArtistDev44](https://portfolio-guillaume-renoult.vercel.app/) طراحی
-کرده است (با تشکر از ایشان؛ 
+کرده است (با تشکر از ایشان؛ همچنین ببینید: #77).
