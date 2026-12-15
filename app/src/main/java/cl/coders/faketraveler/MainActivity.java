@@ -299,6 +299,11 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
             if (mockSpeed) {
                 Location.distanceBetween(lat, lng, lat + dLat / 1000000, lng + dLng / 1000000, speed);
                 speed[0] /= mockFrequency * 1000L;
+                String movementMode = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE).getString("movementMode", "vehicle");
+                if (speed[0] > 0f) {
+                    if ("walk".equals(movementMode)) speed[0] = Math.min(speed[0], 1.4f);
+                    else speed[0] = Math.max(speed[0], 8.3f);
+                }
             }
             binder.startMock(lng, lat, dLng / 1000000, dLat / 1000000, mockFrequency * 1000L, mockCount, speed[0]);
             endTime = System.currentTimeMillis() + (mockCount - 1L) * mockFrequency * 1000L;

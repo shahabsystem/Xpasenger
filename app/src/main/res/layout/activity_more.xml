@@ -116,11 +116,11 @@
                         android:text="0" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/cb_MockSpeed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ActivityMore_Speed" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="حالت حرکت" android:textSize="18sp" android:paddingTop="12dp" />
+                <RadioGroup android:id="@+id/rg_movement_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <RadioButton android:id="@+id/rb_walk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/walk_mode" />
+                    <RadioButton android:id="@+id/rb_vehicle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vehicle_mode" />
+                </RadioGroup>
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tv_MapProvider"
@@ -165,38 +165,24 @@
                     android:textSize="18sp" />
 
                 <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView7"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:autoLink="web"
-                    android:text="@string/ActivityMore_SourceCode"
-                    android:textSize="14sp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView8"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:autoLink="web"
-                    android:text="@string/ActivityMore_Bugs"
-                    android:textSize="14sp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autoLink="web"
-                    android:text="@string/ActivityMore_IconLicense" />
-
-                <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tv_LeafletLicense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/ActivityMore_LeafletLicense" />
 
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="24dp" android:text="@string/battery_title" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_desc" android:paddingTop="6dp" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_button" android:onClick="openBatterySettings" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/autostart_button" android:onClick="showAutoStartHelp" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mock_button" android:onClick="openMockLocationSettings" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="web" android:text="@string/mock_help" android:onClick="openMockGuide" android:padding="8dp" />
+                <TextView android:id="@+id/remote_banner_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="پیشنهادهای ویژه" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
+                <WebView android:id="@+id/remote_banner" android:layout_width="match_parent" android:layout_height="130dp" android:visibility="gone" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="@string/support_title" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="email" android:text="hamedmohammadinikche@gmail.com" android:paddingTop="8dp" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/support_coffee" android:onClick="openCoffee" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/support_donate" android:onClick="openDonation" />
             </androidx.appcompat.widget.LinearLayoutCompat>
         </ScrollView>
 
