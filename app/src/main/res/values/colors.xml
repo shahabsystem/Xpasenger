@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#8B80F9</color>
-    <color name="colorPrimaryDark">#151526</color>
-    <color name="colorAccent">#A99FFF</color>
-    <color name="app_background">#10111B</color>
-    <color name="surface_dark">#1B1D2B</color>
-    <color name="surface_alt">#24263A</color>
-    <color name="text_primary">#F4F3FF</color>
-    <color name="text_secondary">#B7B6C9</color>
+    <color name="colorPrimary">@android:color/primary_text_dark</color>
+    <color name="colorPrimaryDark">@android:color/primary_text_dark</color>
+    <color name="colorAccent">@android:color/primary_text_dark</color>
 </resources>
