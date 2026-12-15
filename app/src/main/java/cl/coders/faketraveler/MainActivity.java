@@ -104,6 +104,8 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
 
         buttonApplyStop.setOnClickListener(view -> {
             Intent intent = new Intent(this, MockedLocationService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent);
+            else startService(intent);
             bindService(intent, this, BIND_AUTO_CREATE);
         });
         buttonSettings.setOnClickListener(view -> {
@@ -295,10 +297,21 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
         lng = Double.parseDouble(editTextLng.getText().toString());
 
         if (binder != null) {
+            mockSpeed = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE)
+                    .getBoolean("mockSpeed", true);
             float[] speed = {0};
             if (mockSpeed) {
                 Location.distanceBetween(lat, lng, lat + dLat / 1000000, lng + dLng / 1000000, speed);
                 speed[0] /= mockFrequency * 1000L;
+                String movementMode = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE)
+                        .getString("movementMode", "vehicle");
+                if (speed[0] > 0f) {
+                    if ("walk".equals(movementMode)) {
+                        speed[0] = Math.min(speed[0], 1.4f); // walking pace, m/s
+                    } else {
+                        speed[0] = Math.max(speed[0], 8.3f); // vehicle pace, m/s
+                    }
+                }
             }
             binder.startMock(lng, lat, dLng / 1000000, dLat / 1000000, mockFrequency * 1000L, mockCount, speed[0]);
             endTime = System.currentTimeMillis() + (mockCount - 1L) * mockFrequency * 1000L;
@@ -347,6 +360,8 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
         buttonApplyStop.setOnClickListener(view -> {
             if (binder == null) {
                 Intent intent = new Intent(this, MockedLocationService.class);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent);
+                else startService(intent);
                 bindService(intent, this, BIND_AUTO_CREATE);
             } else {
                 binder.continueMock();
@@ -360,6 +375,7 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
     void changeButtonToStop() {
         buttonApplyStop.setText(context.getResources().getString(R.string.ActivityMain_Stop));
         buttonApplyStop.setOnClickListener(view -> {
+            if (binder != null) binder.stopMock();
             unbindService(this);
             disconnectService();
         });

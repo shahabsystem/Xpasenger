@@ -19,6 +19,11 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import android.content.SharedPreferences;
+import android.os.PowerManager;
+import android.provider.Settings;
+import android.app.AlertDialog;
+import android.widget.Toast;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
@@ -26,7 +31,6 @@ import android.text.Html;
 import android.text.TextWatcher;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -197,16 +201,17 @@ public class MoreActivity extends AppCompatActivity {
             }
         });
 
-        CheckBox mockSpeed = findViewById(R.id.cb_MockSpeed);
-        mockSpeed.setChecked(sharedPref.getBoolean("mockSpeed", true));
-        mockSpeed.setOnCheckedChangeListener((compoundButton, b) -> {
-            Context context1 = getApplicationContext();
-            SharedPreferences sharedPref1 = context1.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
-            SharedPreferences.Editor editor = sharedPref1.edit();
-
-            editor.putBoolean("mockSpeed", mockSpeed.isChecked());
-
-            editor.apply();
+        MaterialButtonToggleGroup movementMode = findViewById(R.id.tg_movement_mode);
+        String savedMode = sharedPref.getString("movementMode",
+                sharedPref.getBoolean("mockSpeed", true) ? "vehicle" : "walk");
+        movementMode.check("walk".equals(savedMode) ? R.id.btn_movement_walk : R.id.btn_movement_vehicle);
+        movementMode.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (!isChecked) return;
+            boolean vehicleMode = checkedId == R.id.btn_movement_vehicle;
+            sharedPref.edit()
+                    .putString("movementMode", vehicleMode ? "vehicle" : "walk")
+                    .putBoolean("mockSpeed", true)
+                    .apply();
         });
 
 
@@ -240,6 +245,51 @@ public class MoreActivity extends AppCompatActivity {
         });
     }
 
+
+    public void openBatterySettings(View view) {
+        try {
+            PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && powerManager != null
+                    && !powerManager.isIgnoringBatteryOptimizations(getPackageName())) {
+                Intent request = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(request);
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+            } else {
+                startActivity(new Intent(Settings.ACTION_SETTINGS));
+            }
+        } catch (Exception e) {
+            try { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
+            catch (Exception ignored) { Toast.makeText(this, "بازکردن تنظیمات باتری ممکن نیست.", Toast.LENGTH_LONG).show(); }
+        }
+    }
+
+    public void openMockLocationSettings(View view) {
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+        } catch (Exception e) {
+            openExternal("https://developer.android.com/studio/debug/dev-options?hl=en-419");
+        }
+    }
+
+    public void showKeepAliveHelp(View view) {
+        new AlertDialog.Builder(this)
+                .setTitle("جلوگیری از توقف برنامه")
+                .setMessage("۱) محدودیت باتری برنامه را غیرفعال کنید.\n۲) در گوشی‌های دارای مدیریت خودکار، برنامه را در فهرست برنامه‌های محافظت‌شده یا اجرای خودکار مجاز کنید.\n۳) برنامه را از فهرست برنامه‌های اخیر قفل کنید، اگر گوشی چنین قابلیتی دارد.\n۴) از زدن «توقف اجباری» خودداری کنید؛ پس از توقف اجباری، اندروید اجرای خودکار برنامه را مسدود می‌کند و باید آن را دستی باز کنید.\n\nبرای تنظیم Mock Location نیز برنامه را در گزینه‌های توسعه‌دهنده انتخاب کنید.")
+                .setPositiveButton("تنظیمات باتری", (dialog, which) -> openBatterySettings(null))
+                .setNegativeButton("متوجه شدم", null)
+                .show();
+    }
+
+    public void showForceStopHelp(View view) {
+        new AlertDialog.Builder(this)
+                .setTitle("راه‌اندازی دوباره پس از توقف اجباری")
+                .setMessage("اندروید پس از انتخاب «توقف اجباری»، اجرای خودکار برنامه و سرویس‌های آن را مسدود می‌کند. هیچ برنامه‌ای نمی‌تواند این محدودیت سیستمی را دور بزند. برای ادامهٔ کار، برنامه را یک‌بار به‌صورت دستی از صفحهٔ اصلی گوشی باز کنید و دوباره موقعیت را اعمال کنید. برای کاهش احتمال توقف ناخواسته، محدودیت باتری را غیرفعال و اجرای پس‌زمینه را در تنظیمات سازندهٔ گوشی مجاز کنید.")
+                .setPositiveButton("بازکردن تنظیمات باتری", (dialog, which) -> openBatterySettings(null))
+                .setNegativeButton("بستن", null)
+                .show();
+    }
 
     public void openCoffeeLink(View view) {
         openExternal("https://coffeebede.com/shahabsystem");
@@ -289,12 +339,14 @@ public class MoreActivity extends AppCompatActivity {
                     WebView banner = findViewById(R.id.ad_webview);
                     try {
                         WebSettings settings = banner.getSettings();
-                        settings.setJavaScriptEnabled(true);
+                        settings.setJavaScriptEnabled(false);
                         settings.setDomStorageEnabled(false);
                         settings.setAllowFileAccess(false);
                         settings.setAllowContentAccess(false);
                         banner.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-                        banner.loadDataWithBaseURL("https://raw.githubusercontent.com/",
+                        banner.setVerticalScrollBarEnabled(false);
+                        banner.setHorizontalScrollBarEnabled(false);
+                        banner.loadDataWithBaseURL(bannerUrl,
                                 html, "text/html", "UTF-8", null);
                         container.setVisibility(View.VISIBLE);
                     } catch (Exception e) {

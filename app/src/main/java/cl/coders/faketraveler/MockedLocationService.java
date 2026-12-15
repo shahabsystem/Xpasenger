@@ -1,15 +1,20 @@
 package cl.coders.faketraveler;
 
 import android.app.Service;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.pm.ServiceInfo;
 import android.content.Intent;
 import android.location.Location;
 import android.location.LocationManager;
 import android.os.Binder;
-import android.os.Build;
 import android.os.IBinder;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.core.app.NotificationCompat;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -34,10 +39,60 @@ public class MockedLocationService extends Service {
     @NonNull
     private final List<MockedLocationProvider> providers = new ArrayList<>();
 
+    private static final String CHANNEL_ID = "mock_location_running";
+    private static final int NOTIFICATION_ID = 232;
+
     @NonNull
     private final Timer timer = new Timer();
     @NonNull
     private final Set<TimerTask> tasks = Collections.synchronizedSet(new HashSet<>());
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        createNotificationChannel();
+        Intent openApp = new Intent(this, MainActivity.class);
+        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, openApp,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification notification = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setContentTitle("ایکس‌پسنجر فعال است")
+                .setContentText("سرویس تغییر موقعیت در پس‌زمینه در حال اجراست.")
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .setContentIntent(pendingIntent)
+                .setOngoing(true)
+                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .build();
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
+            startForeground(NOTIFICATION_ID, notification);
+        }
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        return START_STICKY;
+    }
+
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
+                    "سرویس تغییر موقعیت", NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription("نمایش وضعیت اجرای سرویس تغییر موقعیت در پس‌زمینه");
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) manager.createNotificationChannel(channel);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        timer.cancel();
+        for (TimerTask task : tasks) task.cancel();
+        tasks.clear();
+        for (MockedLocationProvider provider : providers) provider.shutdown();
+        providers.clear();
+        super.onDestroy();
+    }
 
     @NonNull
     @Override
@@ -48,15 +103,23 @@ public class MockedLocationService extends Service {
 
     @Override
     public boolean onUnbind(Intent intent) {
-        Log.d(TAG, "Mock is finished");
-        for (TimerTask t : tasks)
-            t.cancel();
+        Log.d(TAG, "Client unbound; foreground service remains active");
+        return true;
+    }
+
+    private void stopMockedService() {
+        for (TimerTask task : tasks) task.cancel();
         tasks.clear();
-        for (MockedLocationProvider prov : providers)
-            prov.shutdown();
+        for (MockedLocationProvider provider : providers) provider.shutdown();
         providers.clear();
         mockState.postValue(MockState.NOT_MOCKED);
-        return super.onUnbind(intent);
+        stopForeground(true);
+        stopSelf();
+    }
+
+    @Override
+    public void onRebind(Intent intent) {
+        indicateBinding();
     }
 
     private void indicateBinding() {
@@ -145,6 +208,10 @@ public class MockedLocationService extends Service {
 
         public void continueMock() {
             service.indicateBinding();
+        }
+
+        public void stopMock() {
+            service.stopMockedService();
         }
 
         public void startMock(double longitude, double latitude, double longitudeDistance, double latitudeDistance, long mockMilli, int maxTimes, float mockSpeed) {

@@ -154,13 +154,128 @@
                             android:text="0"
                             android:textColor="@color/text_primary" />
                     </androidx.appcompat.widget.LinearLayoutCompat>
-                    <androidx.appcompat.widget.AppCompatCheckBox
-                        android:id="@+id/cb_MockSpeed"
-                        android:layout_width="wrap_content"
+                    <TextView
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:buttonTint="@color/colorAccent"
-                        android:text="@string/ActivityMore_Speed"
-                        android:textColor="@color/text_primary" />
+                        android:layout_marginTop="12dp"
+                        android:text="حالت حرکت"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/tg_movement_mode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_movement_walk"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="🚶 پیاده‌روی" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_movement_vehicle"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="🚗 وسیله نقلیه" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/ad_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/surface_dark"
+                app:cardCornerRadius="18dp"
+                app:strokeColor="#303247"
+                app:strokeWidth="1dp">
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="معرفی و پیشنهاد"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp"
+                        android:paddingBottom="6dp" />
+                    <WebView
+                        android:id="@+id/ad_webview"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:background="@android:color/transparent" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/surface_alt"
+                app:cardCornerRadius="20dp"
+                app:strokeColor="#48436F"
+                app:strokeWidth="1dp">
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="پایداری و دسترسی‌ها"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="برای ادامهٔ کار در پس‌زمینه، محدودیت باتری را بررسی کنید. فعال‌کردن این گزینه تضمین نمی‌کند که سیستم یا کاربر برنامه را متوقف نکند."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="تنظیمات محدودیت باتری"
+                        android:onClick="openBatterySettings" />
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="تنظیم برنامهٔ Mock Location"
+                        android:onClick="openMockLocationSettings" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:autoLink="web"
+                        android:text="راهنمای فعال‌سازی گزینه‌های توسعه‌دهنده: https://developer.android.com/studio/debug/dev-options?hl=en-419"
+                        android:textColor="@color/colorAccent"
+                        android:textSize="12sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:text="راهنمای جلوگیری از توقف برنامه"
+                        android:onClick="showKeepAliveHelp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:text="راهنمای راه‌اندازی دوباره پس از توقف اجباری"
+                        android:onClick="showForceStopHelp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </com.google.android.material.card.MaterialCardView>
 
@@ -227,25 +342,10 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="دربارهٔ توسعه‌دهنده"
+                        android:text="حمایت از ادامهٔ توسعه"
                         android:textColor="@color/text_primary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:text="توسعه‌دهنده: Hamed Mohammad Nikche"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="14sp" />
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:autoLink="email"
-                        android:text="ایمیل: hamedmohammadinikche@gmail.com"
-                        android:textColor="@color/colorAccent"
-                        android:textSize="14sp" />
                     <com.google.android.material.button.MaterialButton
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -262,76 +362,10 @@
                         android:textColor="#FFFFFF"
                         app:backgroundTint="#3949AB"
                         android:onClick="openDonationLink" />
-                    <TextView
-                        android:id="@+id/textView2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="18dp"
-                        android:text="@string/ActivityMore_Copyright"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:id="@+id/textView7"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:autoLink="web"
-                        android:text="@string/ActivityMore_SourceCode"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:id="@+id/textView8"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:autoLink="web"
-                        android:text="@string/ActivityMore_Bugs"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:id="@+id/textView3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:autoLink="web"
-                        android:text="@string/ActivityMore_IconLicense"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:id="@+id/tv_LeafletLicense"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/ad_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:cardBackgroundColor="@color/surface_dark"
-                app:cardCornerRadius="18dp"
-                app:strokeColor="#303247"
-                app:strokeWidth="1dp">
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="10dp">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="پیشنهاد ویژه"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="11sp"
-                        android:paddingBottom="6dp" />
-                    <WebView
-                        android:id="@+id/ad_webview"
-                        android:layout_width="match_parent"
-                        android:layout_height="120dp"
-                        android:background="@android:color/transparent" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-            </com.google.android.material.card.MaterialCardView>
+
 
         </androidx.appcompat.widget.LinearLayoutCompat>
     </ScrollView>
