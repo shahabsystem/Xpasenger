@@ -18,10 +18,19 @@ searchInput.addEventListener("keypress", function (event) {
     searchForAddress();
   }
 });
-L.tileLayer.provider(provider, {
-  className: 'map-tiles',
-  referrerPolicy: 'strict-origin-when-cross-origin'
-}).addTo(map);
+// A stale or unsupported provider must never prevent the base map from loading.
+try {
+  L.tileLayer.provider(provider, {
+    className: 'map-tiles',
+    referrerPolicy: 'strict-origin-when-cross-origin'
+  }).addTo(map);
+} catch (error) {
+  console.warn('Map provider unavailable, falling back to OpenStreetMap:', provider, error);
+  L.tileLayer.provider('OpenStreetMap', {
+    className: 'map-tiles',
+    referrerPolicy: 'strict-origin-when-cross-origin'
+  }).addTo(map);
+}
 var icon = L.icon({
   iconUrl: 'marker-icon-2x.png',
   shadowUrl: 'marker-shadow.png',

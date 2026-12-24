@@ -20,5 +20,5 @@
     <string name="latitude_delta">تغییر عرض</string>
     <string name="longitude_delta">تغییر طول</string>
     <string-array name="map_provider_labels"><item>OpenStreetMap — استاندارد</item><item>OpenStreetMap HOT — انسان‌دوستانه</item><item>OpenTopoMap — پستی‌وبلندی</item><item>Stamen Terrain — زمین‌نما</item><item>Stamen Toner — کنتراست بالا</item><item>OpenSeaMap — دریایی</item></string-array>
-    <string-array name="map_provider_values"><item>OpenStreetMap</item><item>OpenStreetMap.HOT</item><item>OpenTopoMap</item><item>Stamen.Terrain</item><item>Stamen.Toner</item><item>OpenSeaMap</item></string-array>
+    <string-array name="map_provider_values"><item>OpenStreetMap</item><item>OpenStreetMap.HOT</item><item>OpenTopoMap</item><item>Stadia.StamenTerrain</item><item>Stadia.StamenToner</item><item>OpenSeaMap</item></string-array>
 </resources>
