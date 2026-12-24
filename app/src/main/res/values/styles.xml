@@ -1,8 +1,15 @@
 <resources>
     <style name="AppTheme" parent="Theme.Material3.DayNight">
-        <item name="android:windowDrawsSystemBarBackgrounds">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:fontFamily">@font/vazirmatn_regular</item>
         <item name="fontFamily">@font/vazirmatn_regular</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="colorSurface">@color/card_surface</item>
+        <item name="colorSurfaceVariant">@color/input_surface</item>
+        <item name="android:navigationBarColor">@color/app_background</item>
+        <item name="android:statusBarColor">@color/primary_purple</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>

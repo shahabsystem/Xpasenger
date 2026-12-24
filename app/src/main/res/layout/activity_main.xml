@@ -6,12 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/app_background"
     tools:context=".MainActivity">
 
     <com.google.android.flexbox.FlexboxLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="14dp"
+        android:background="@color/card_surface"
         app:flexWrap="wrap">
 
         <androidx.appcompat.widget.AppCompatEditText
@@ -21,12 +23,13 @@
             android:layout_weight="10"
             android:ems="10"
             android:hint="@string/ActivityMain_Lat"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:backgroundTint="@color/primary_blue"
             android:inputType="numberSigned|numberDecimal"
             app:layout_flexGrow="10" />
 
-        <Space
-            android:layout_width="10dp"
-            android:layout_height="wrap_content" />
+        <Space android:layout_width="10dp" android:layout_height="wrap_content" />
 
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/editTextLng"
@@ -35,23 +38,25 @@
             android:layout_weight="10"
             android:ems="10"
             android:hint="@string/ActivityMain_Long"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:backgroundTint="@color/primary_blue"
             android:inputType="numberSigned|numberDecimal"
             app:layout_flexGrow="10" />
 
-        <Space
-            android:layout_width="10dp"
-            android:layout_height="wrap_content" />
+        <Space android:layout_width="10dp" android:layout_height="wrap_content" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_applyStop"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_weight="0"
-            android:text="@string/ActivityMain_Apply" />
+            android:text="@string/ActivityMain_Apply"
+            android:textColor="@android:color/white"
+            app:backgroundTint="@color/primary_blue"
+            app:cornerRadius="18dp" />
 
-        <Space
-            android:layout_width="10dp"
-            android:layout_height="wrap_content" />
+        <Space android:layout_width="10dp" android:layout_height="wrap_content" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_settings"
@@ -59,7 +64,10 @@
             android:layout_height="match_parent"
             android:layout_weight="0"
             android:text="&#9881;"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            app:backgroundTint="@color/primary_purple"
+            app:cornerRadius="18dp" />
 
     </com.google.android.flexbox.FlexboxLayout>
 
@@ -76,7 +84,9 @@
         android:gravity="center"
         android:padding="4dp"
         android:text="@string/banner_title"
+        android:textColor="@color/text_secondary"
         android:textSize="12sp"
+        android:background="@color/card_surface"
         android:visibility="gone" />
 
     <WebView
