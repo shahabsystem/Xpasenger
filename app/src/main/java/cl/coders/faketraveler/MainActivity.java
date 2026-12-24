@@ -81,6 +81,7 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
     @Override
     @SuppressLint("SetJavaScriptEnabled") // XSS unlikely an issue here...
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeUtil.applySavedTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 

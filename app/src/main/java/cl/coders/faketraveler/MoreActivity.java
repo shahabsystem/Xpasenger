@@ -31,9 +31,12 @@ import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Spinner;
 import android.widget.AdapterView;
+
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -46,6 +49,7 @@ public class MoreActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeUtil.applySavedTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_more);
 
@@ -61,6 +65,37 @@ public class MoreActivity extends AppCompatActivity {
         RemoteBannerLoader.load(this, findViewById(R.id.remote_banner), findViewById(R.id.remote_banner_title));
         Context context = getApplicationContext();
         SharedPreferences sharedPref = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
+
+        RadioGroup themeGroup = findViewById(R.id.rg_theme_mode);
+        String savedTheme = sharedPref.getString("themeMode", ThemeUtil.SYSTEM);
+        if (ThemeUtil.DARK.equals(savedTheme)) themeGroup.check(R.id.rb_theme_dark);
+        else if (ThemeUtil.LIGHT.equals(savedTheme)) themeGroup.check(R.id.rb_theme_light);
+        else themeGroup.check(R.id.rb_theme_system);
+        themeGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            if (checkedId == R.id.rb_theme_dark) ThemeUtil.saveAndApply(this, ThemeUtil.DARK);
+            else if (checkedId == R.id.rb_theme_light) ThemeUtil.saveAndApply(this, ThemeUtil.LIGHT);
+            else ThemeUtil.saveAndApply(this, ThemeUtil.SYSTEM);
+        });
+
+
+
+        MaterialSwitch autoStartSwitch = findViewById(R.id.switch_auto_start);
+        autoStartSwitch.setChecked(sharedPref.getBoolean("autoStartApproved", false));
+        autoStartSwitch.setOnCheckedChangeListener((button, isChecked) -> {
+            if (!isChecked) {
+                sharedPref.edit().putBoolean("autoStartApproved", false).apply();
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.autostart_consent_title)
+                    .setMessage(R.string.autostart_consent_message)
+                    .setPositiveButton(R.string.autostart_consent_allow, (dialog, which) -> {
+                        sharedPref.edit().putBoolean("autoStartApproved", true).apply();
+                        openBatterySettings(null);
+                    })
+                    .setNegativeButton(R.string.autostart_consent_cancel, (dialog, which) -> autoStartSwitch.setChecked(false))
+                    .show();
+        });
 
         EditText etDMockLat = findViewById(R.id.et_DMockLat);
         etDMockLat.setText(DECIMAL_FORMAT.format(getDouble(sharedPref, "dLat", 0)));

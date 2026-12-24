@@ -15,6 +15,18 @@
 
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/card_surface" app:strokeColor="@color/divider_soft" app:strokeWidth="1dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/appearance_section" android:textSize="19sp" android:textStyle="bold" android:textColor="@color/primary_purple" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/theme_title" android:textColor="@color/text_primary" />
+                    <RadioGroup android:id="@+id/rg_theme_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                        <RadioButton android:id="@+id/rb_theme_system" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_system" android:textColor="@color/text_primary" android:buttonTint="@color/primary_purple" />
+                        <RadioButton android:id="@+id/rb_theme_light" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_light" android:textColor="@color/text_primary" android:buttonTint="@color/primary_purple" />
+                        <RadioButton android:id="@+id/rb_theme_dark" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/theme_dark" android:textColor="@color/text_primary" android:buttonTint="@color/primary_purple" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/card_surface" app:strokeColor="@color/divider_soft" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/setup_section" android:textSize="19sp" android:textStyle="bold" android:textColor="@color/primary_purple" />
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/ActivityMore_HowToInstructions" />
                     <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:onClick="openMockLocationSettings" android:text="@string/mock_button" android:textColor="@color/primary_purple" style="@style/Widget.Material3.Button.OutlinedButton" />
@@ -54,7 +66,9 @@
             <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/card_surface" app:strokeColor="@color/divider_soft" app:strokeWidth="1dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
                     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_title" android:textSize="19sp" android:textStyle="bold" android:textColor="@color/primary_purple" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/battery_desc" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/battery_desc" android:textColor="@color/text_secondary" />
+                    <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_auto_start" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/autostart_permission_title" android:textColor="@color/text_primary" app:thumbTint="@color/primary_blue" app:trackTint="@color/input_stroke" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="2dp" android:text="@string/autostart_permission_desc" android:textColor="@color/text_secondary" android:textSize="12sp" />
                     <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:onClick="openBatterySettings" android:text="@string/battery_button" android:textColor="@android:color/white" app:backgroundTint="@color/primary_blue" app:cornerRadius="16dp" />
                     <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:onClick="showAutoStartHelp" android:text="@string/autostart_button" style="@style/Widget.Material3.Button.OutlinedButton" />
                 </LinearLayout>

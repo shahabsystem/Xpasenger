@@ -21,4 +21,16 @@
     <string name="longitude_delta">تغییر طول</string>
     <string-array name="map_provider_labels"><item>OpenStreetMap — استاندارد</item><item>OpenStreetMap HOT — انسان‌دوستانه</item><item>OpenTopoMap — پستی‌وبلندی</item><item>Stamen Terrain — زمین‌نما</item><item>Stamen Toner — کنتراست بالا</item><item>OpenSeaMap — دریایی</item></string-array>
     <string-array name="map_provider_values"><item>OpenStreetMap</item><item>OpenStreetMap.HOT</item><item>OpenTopoMap</item><item>Stadia.StamenTerrain</item><item>Stadia.StamenToner</item><item>OpenSeaMap</item></string-array>
+
+    <string name="appearance_section">ظاهر برنامه</string>
+    <string name="theme_title">تم برنامه</string>
+    <string name="theme_system">هماهنگ با سیستم</string>
+    <string name="theme_light">تم روشن</string>
+    <string name="theme_dark">تم تاریک</string>
+    <string name="autostart_permission_title">اجازهٔ اجرای خودکار و پس‌زمینه</string>
+    <string name="autostart_permission_desc">برای حفظ سرویس موقعیت مکانی پس از خروج از برنامه، فقط با اجازهٔ شما تنظیمات رسمی باتری و اجرای پس‌زمینه باز می‌شود.</string>
+    <string name="autostart_consent_title">اجازهٔ اجرای خودکار</string>
+    <string name="autostart_consent_message">با فعال‌کردن این گزینه، شما اجازه می‌دهید راهنمای تنظیمات باتری و اجرای پس‌زمینه باز شود. فعال‌سازی نهایی به تنظیمات گوشی و انتخاب خود شما بستگی دارد.</string>
+    <string name="autostart_consent_allow">ادامه و بازکردن تنظیمات</string>
+    <string name="autostart_consent_cancel">انصراف</string>
 </resources>
