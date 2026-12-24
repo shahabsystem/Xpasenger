@@ -10,4 +10,15 @@
     <string name="developer_info">توسعه‌دهنده: حامد محمدی</string>
     <string name="support_link_label">لینک حمایت: https://reymit.ir/shahabsystem</string>
     <string name="open_support">حمایت از توسعه‌دهنده</string>
+
+    <string name="settings_title">تنظیمات مسافر جعلی</string>
+    <string name="settings_subtitle">کنترل شبیه‌سازی، حرکت و ظاهر نقشه</string>
+    <string name="setup_section">راه‌اندازی و دسترسی‌ها</string>
+    <string name="movement_section">حرکت و زمان‌بندی</string>
+    <string name="movement_mode_title">شیوهٔ حرکت موقعیت</string>
+    <string name="map_section">سرویس نقشه</string>
+    <string name="latitude_delta">تغییر عرض</string>
+    <string name="longitude_delta">تغییر طول</string>
+    <string-array name="map_provider_labels"><item>OpenStreetMap — استاندارد</item><item>OpenStreetMap HOT — انسان‌دوستانه</item><item>OpenTopoMap — پستی‌وبلندی</item><item>Stamen Terrain — زمین‌نما</item><item>Stamen Toner — کنتراست بالا</item><item>OpenSeaMap — دریایی</item></string-array>
+    <string-array name="map_provider_values"><item>OpenStreetMap</item><item>OpenStreetMap.HOT</item><item>OpenTopoMap</item><item>Stamen.Terrain</item><item>Stamen.Toner</item><item>OpenSeaMap</item></string-array>
 </resources>

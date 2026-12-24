@@ -32,6 +32,8 @@ import android.util.Log;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Spinner;
+import android.widget.AdapterView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -59,16 +61,6 @@ public class MoreActivity extends AppCompatActivity {
         RemoteBannerLoader.load(this, findViewById(R.id.remote_banner), findViewById(R.id.remote_banner_title));
         Context context = getApplicationContext();
         SharedPreferences sharedPref = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
-
-        TextView tvLeafletLicense = findViewById(R.id.tv_LeafletLicense);
-        if (tvLeafletLicense != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                tvLeafletLicense.setText(Html.fromHtml(getString(R.string.ActivityMore_LeafletLicense), Html.FROM_HTML_MODE_LEGACY));
-            } else {
-                tvLeafletLicense.setText(Html.fromHtml(getString(R.string.ActivityMore_LeafletLicense)));
-            }
-            tvLeafletLicense.setMovementMethod(LinkMovementMethod.getInstance());
-        }
 
         EditText etDMockLat = findViewById(R.id.et_DMockLat);
         etDMockLat.setText(DECIMAL_FORMAT.format(getDouble(sharedPref, "dLat", 0)));
@@ -213,33 +205,19 @@ public class MoreActivity extends AppCompatActivity {
         });
 
 
-        EditText etMapProvider = findViewById(R.id.et_MapProvider);
-        etMapProvider.setText(sharedPref.getString("mapProvider",
-                MapProviderUtil.getDefaultMapProvider(Locale.getDefault())));
-        etMapProvider.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void afterTextChanged(Editable s) {
-                Context context = getApplicationContext();
-                SharedPreferences sharedPref = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
-                SharedPreferences.Editor editor = sharedPref.edit();
-
-                if (etMapProvider.getText().toString().isBlank()) {
-                    editor.putString("mapProvider", MapProviderUtil.getDefaultMapProvider(Locale.getDefault()));
-                } else {
-                    editor.putString("mapProvider", etMapProvider.getText().toString());
-                }
-
-                editor.apply();
+        Spinner mapProviderSpinner = findViewById(R.id.sp_MapProvider);
+        String[] providerValues = getResources().getStringArray(R.array.map_provider_values);
+        String savedProvider = sharedPref.getString("mapProvider", MapProviderUtil.getDefaultMapProvider(Locale.getDefault()));
+        int providerIndex = 0;
+        for (int i = 0; i < providerValues.length; i++) {
+            if (providerValues[i].equals(savedProvider)) { providerIndex = i; break; }
+        }
+        mapProviderSpinner.setSelection(providerIndex);
+        mapProviderSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, android.view.View view, int position, long id) {
+                sharedPref.edit().putString("mapProvider", providerValues[position]).apply();
             }
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start,
-                                          int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
+            @Override public void onNothingSelected(AdapterView<?> parent) { }
         });
     }
 

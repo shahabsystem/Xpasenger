@@ -1,191 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/more_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="14dp">
-
+    <ScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipToPadding="false" android:fillViewport="true" android:padding="12dp">
         <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="0px"
-            android:layout_height="0px"
-            android:focusable="true"
-            android:focusableInTouchMode="true" />
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="4dp" android:paddingEnd="4dp" android:text="@string/settings_title" android:textSize="26sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="4dp" android:paddingTop="4dp" android:paddingEnd="4dp" android:paddingBottom="12dp" android:text="@string/settings_subtitle" android:textSize="14sp" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="0">
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/setup_section" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/ActivityMore_HowToInstructions" />
+                    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:onClick="openMockLocationSettings" android:text="@string/mock_button" style="@style/Widget.Material3.Button.OutlinedButton" />
+                    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:onClick="openMockGuide" android:text="@string/mock_help" style="@style/Widget.Material3.Button.TextButton" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/movement_section" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/ActivityMore_HowManyTimes" />
+                    <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_MockCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:text="1" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:text="@string/ActivityMore_TimeInterval" />
+                    <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_MockFrequency" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:text="10" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:text="@string/ActivityMore_DMockLatLon" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_DMockLat" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:inputType="numberSigned|numberDecimal" android:text="0" android:hint="@string/latitude_delta" />
+                        <Space android:layout_width="12dp" android:layout_height="1dp" />
+                        <androidx.appcompat.widget.AppCompatEditText android:id="@+id/et_DMockLon" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:inputType="numberSigned|numberDecimal" android:text="0" android:hint="@string/longitude_delta" />
+                    </LinearLayout>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/movement_mode_title" />
+                    <RadioGroup android:id="@+id/rg_movement_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                        <RadioButton android:id="@+id/rb_walk" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/walk_mode" />
+                        <RadioButton android:id="@+id/rb_vehicle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/vehicle_mode" />
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:text="@string/ActivityMore_HowToTittle"
-                    android:textSize="18sp" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/map_section" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/ActivityMore_MapProviderInfo" />
+                    <Spinner android:id="@+id/sp_MapProvider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:entries="@array/map_provider_labels" android:prompt="@string/ActivityMore_MapProvider" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:text="@string/ActivityMore_HowToInstructions" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" app:cardCornerRadius="18dp" app:cardElevation="2dp" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_title" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="@string/battery_desc" />
+                    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:onClick="openBatterySettings" android:text="@string/battery_button" />
+                    <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:onClick="showAutoStartHelp" android:text="@string/autostart_button" style="@style/Widget.Material3.Button.OutlinedButton" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView6"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:paddingTop="25dp"
-                    android:text="@string/ActivityMore_HowManyTimes"
-                    android:textSize="18sp" />
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/et_MockCount"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="1" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:text="@string/ActivityMore_TimeInterval"
-                    android:textSize="18sp" />
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/et_MockFrequency"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:ems="10"
-                    android:inputType="number"
-                    android:text="10" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/et_DMockLatLon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:text="@string/ActivityMore_DMockLatLon"
-                    android:textSize="18sp" />
-
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/et_DMockLat"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:ems="10"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:text="0" />
-
-                    <androidx.constraintlayout.widget.Guideline
-                        android:id="@+id/guideline"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="horizontal" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/et_DMockLon"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:ems="10"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:text="0" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="حالت حرکت" android:textSize="18sp" android:paddingTop="12dp" />
-                <RadioGroup android:id="@+id/rg_movement_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                    <RadioButton android:id="@+id/rb_walk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/walk_mode" />
-                    <RadioButton android:id="@+id/rb_vehicle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vehicle_mode" />
-                </RadioGroup>
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tv_MapProvider"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:text="@string/ActivityMore_MapProvider"
-                    android:textSize="18sp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView9"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:autoLink="web"
-                    android:text="@string/ActivityMore_MapProviderInfo" />
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/et_MapProvider"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:ems="10"
-                    android:inputType="text"
-                    android:text="OpenStreetMap" />
-
-                <androidx.constraintlayout.widget.Guideline
-                    android:id="@+id/guideline2"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="4"
-                    android:orientation="vertical"
-                    android:visibility="visible" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textView2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="0"
-                    android:paddingTop="25dp"
-                    android:text="@string/ActivityMore_Copyright"
-                    android:textSize="18sp" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tv_LeafletLicense"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/ActivityMore_LeafletLicense" />
-
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="24dp" android:text="@string/battery_title" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_desc" android:paddingTop="6dp" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/battery_button" android:onClick="openBatterySettings" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/autostart_button" android:onClick="showAutoStartHelp" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mock_button" android:onClick="openMockLocationSettings" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="web" android:text="@string/mock_help" android:onClick="openMockGuide" android:padding="8dp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="24dp" android:text="@string/support_title" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/developer_info" android:paddingTop="8dp" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="web" android:text="@string/support_link_label" android:paddingTop="6dp" android:onClick="openDonation" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_support" android:onClick="openDonation" />
-                <TextView android:id="@+id/remote_banner_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="@string/banner_title" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
-                <WebView android:id="@+id/remote_banner" android:layout_width="match_parent" android:layout_height="130dp" android:visibility="gone" />
-            </androidx.appcompat.widget.LinearLayoutCompat>
-        </ScrollView>
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
-
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="8dp" android:text="@string/developer_info" android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="4dp" android:text="@string/support_link_label" android:autoLink="web" android:onClick="openDonation" />
+            <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:onClick="openDonation" android:text="@string/open_support" />
+            <TextView android:id="@+id/remote_banner_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="16dp" android:text="@string/banner_title" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
+            <WebView android:id="@+id/remote_banner" android:layout_width="match_parent" android:layout_height="130dp" android:visibility="gone" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </ScrollView>
 </androidx.appcompat.widget.LinearLayoutCompat>
