@@ -177,12 +177,12 @@
                 <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/autostart_button" android:onClick="showAutoStartHelp" />
                 <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mock_button" android:onClick="openMockLocationSettings" />
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="web" android:text="@string/mock_help" android:onClick="openMockGuide" android:padding="8dp" />
-                <TextView android:id="@+id/remote_banner_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="پیشنهادهای ویژه" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="24dp" android:text="@string/support_title" android:textSize="20sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/developer_info" android:paddingTop="8dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="web" android:text="@string/support_link_label" android:paddingTop="6dp" android:onClick="openDonation" />
+                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_support" android:onClick="openDonation" />
+                <TextView android:id="@+id/remote_banner_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="@string/banner_title" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
                 <WebView android:id="@+id/remote_banner" android:layout_width="match_parent" android:layout_height="130dp" android:visibility="gone" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="20dp" android:text="@string/support_title" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:autoLink="email" android:text="hamedmohammadinikche@gmail.com" android:paddingTop="8dp" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/support_coffee" android:onClick="openCoffee" />
-                <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/support_donate" android:onClick="openDonation" />
             </androidx.appcompat.widget.LinearLayoutCompat>
         </ScrollView>
 

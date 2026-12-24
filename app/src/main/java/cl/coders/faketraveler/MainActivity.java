@@ -95,6 +95,7 @@ public class MainActivity extends AppCompatActivity implements ServiceConnection
 
         context = getApplicationContext();
         webView = findViewById(R.id.webView0);
+        RemoteBannerLoader.load(this, findViewById(R.id.main_banner), findViewById(R.id.main_banner_title));
         WebAppInterface webAppInterface = new WebAppInterface(this);
 
         buttonApplyStop = findViewById(R.id.button_applyStop);

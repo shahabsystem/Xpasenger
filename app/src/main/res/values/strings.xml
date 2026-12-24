@@ -1,34 +1,13 @@
 <resources>
-    <string name="app_name" translatable="false">Fake Traveler</string>
+<string name="app_name">مسافر جعلی</string>
+<string name="ActivityMain_Lat">عرض جغرافیایی</string><string name="ActivityMain_Long">طول جغرافیایی</string><string name="ActivityMain_Apply">اعمال موقعیت</string><string name="ActivityMain_Stop">توقف</string>
+<string name="MainActivity_NoLatLong">مختصات وارد نشده است. روی نقطهٔ موردنظر نقشه چند لحظه لمس کنید.</string><string name="MainActivity_MockApplied">موقعیت ساختگی اعمال شد.</string><string name="MainActivity_MockNotApplied">موقعیت اعمال نشد. برنامه را در تنظیمات توسعه‌دهنده به‌عنوان برنامهٔ موقعیت مکانی ساختگی انتخاب کنید.</string><string name="MainActivity_MockLocRunning">سرویس تغییر موقعیت فعال است.</string><string name="MainActivity_MockStopped">تغییر موقعیت متوقف شد.</string>
+<string name="ActivityMore_HowToTittle">راهنمای استفاده</string><string name="ActivityMore_HowManyTimes">تعداد دفعات تغییر موقعیت (۰ = نامحدود)</string><string name="ActivityMore_TimeInterval">فاصلهٔ زمانی بین هر تغییر (ثانیه)</string><string name="ActivityMore_Speed">شبیه‌سازی سرعت حرکت</string><string name="ActivityMore_Copyright">اطلاعات مجوزها و پشتیبانی</string><string name="ActivityMore_SourceCode">کد منبع پروژه</string><string name="ActivityMore_Bugs">گزارش خطا</string><string name="ActivityMore_IconLicense">طراحی نماد برنامه</string>
+<string name="ActivityMore_HowToInstructions">برای انتخاب موقعیت، روی نقشه لمس طولانی کنید یا مختصات را وارد کرده و دکمهٔ اعمال را بزنید. برای توقف، دکمهٔ توقف را انتخاب کنید. برای کارکرد صحیح، ابتدا برنامه را در گزینه‌های توسعه‌دهنده به‌عنوان برنامهٔ Mock Location انتخاب کنید.</string><string name="ActivityMore_DMockLatLon">میزان جابه‌جایی در هر مرحله (۰ = بدون جابه‌جایی)</string><string name="ActivityMore_MapProvider">ارائه‌دهندهٔ نقشه</string><string name="ActivityMore_MapProviderInfo">برای اعمال تغییرات، برنامه را دوباره اجرا کنید.</string><string name="ActivityMore_LeafletLicense">مجوزهای کتابخانهٔ نقشهٔ Leaflet و افزونه‌های آن.</string>
+<string name="support_title">حمایت از توسعه‌دهنده</string><string name="support_coffee">دعوت به یک قهوه</string><string name="support_donate">حمایت نقدی</string><string name="battery_title">پایداری اجرای پس‌زمینه</string><string name="battery_desc">برای کاهش احتمال بسته‌شدن برنامه، محدودیت باتری را غیرفعال کنید و در تنظیمات گوشی اجازهٔ اجرای خودکار/پس‌زمینه را بدهید.</string><string name="battery_button">تنظیمات باتری</string><string name="autostart_button">راهنمای اجرای خودکار</string><string name="mock_button">تنظیم Mock Location</string><string name="mock_help">راهنمای فعال‌سازی گزینه‌های توسعه‌دهنده</string><string name="walk_mode">پیاده‌روی آرام</string><string name="vehicle_mode">وسیلهٔ نقلیه (سریع)</string><string name="force_stop_note">پس از انتخاب «توقف اجباری»، اندروید اجرای خودکار برنامه را مسدود می‌کند؛ برای شروع دوباره باید برنامه را دستی باز کنید.</string>
 
-    <!--  Strings from activity_main.xml layout  -->
-    <!-- Latitude abbreviation  -->
-    <string name="ActivityMain_Lat">Lat</string>
-    <!-- Longitude abbreviation  -->
-    <string name="ActivityMain_Long">Long</string>
-    <string name="ActivityMain_Apply">Apply</string>
-    <!-- Apply button then becomes Stop button through java code-->
-    <string name="ActivityMain_Stop">Stop</string>
-
-    <!--  Strings from MainActivity.java  -->
-    <string name="MainActivity_NoLatLong">No latitude/longitude values. Long press in the map where you want to be located.</string>
-    <string name="MainActivity_MockApplied">Mocked location applied.</string>
-    <string name="MainActivity_MockNotApplied">Mocked location not applied. You must enable mock location in developer settings!</string>
-    <string name="MainActivity_MockLocRunning">Mocking location service running.</string>
-    <string name="MainActivity_MockStopped">Mocking stopped.</string>
-
-    <!--  Strings from activity_more.xml layout  -->
-    <string name="ActivityMore_HowToTittle">How to use it?</string>
-    <string name="ActivityMore_HowManyTimes">How many times you want to mock the location? (0&#160;=&#160;infinite)</string>
-    <string name="ActivityMore_TimeInterval">How many seconds between every mock?</string>
-    <string name="ActivityMore_Speed">Mock movement as speed</string>
-    <string name="ActivityMore_Copyright">Copyright 2018\-2025 Matías Castillo Felmer and contributors</string>
-    <string name="ActivityMore_SourceCode">Source code available in https://github.com/mcastillof/FakeTraveler</string>
-    <string name="ActivityMore_Bugs">Report bugs to https://github.com/mcastillof/FakeTraveler/issues</string>
-    <string name="ActivityMore_IconLicense">The launcher icon was created by @ArtistDev44 - thank you very much for your work!</string>
-    <string name="ActivityMore_HowToInstructions">Long press where you want to be located in the map and press Apply button. The location will be mocked one or more times accordingly to configuration below. While the mock is running, you can change the location just by long pressing where you want to be. To stop mocking the location, press the Stop button. Note: you must enable Fake Traveler as mock location app in Developers options.</string>
-    <string name="ActivityMore_DMockLatLon">Mock movement? (1&#160;/&#160;1 000 000°, 0&#160;=&#160;no)</string>
-    <string name="ActivityMore_MapProvider">Map Provider (e.g., \'OpenStreetMap\')</string>
-    <string name="ActivityMore_MapProviderInfo">Requires restart - a list of possible values can be found here: https://leaflet-extras.github.io/leaflet-providers/preview/</string>
-    <string name="ActivityMore_LeafletLicense"><![CDATA[Both <a href="https://github.com/Leaflet/Leaflet/blob/main/LICENSE">Leaflet</a> and <a href="https://github.com/leaflet-extras/leaflet-providers/blob/master/license.md">Leaflet-providers</a> are licensed under the BSD 2-Clause License.]]></string>
+    <string name="banner_title">پیشنهادهای ویژه</string>
+    <string name="developer_info">توسعه‌دهنده: حامد محمدی</string>
+    <string name="support_link_label">لینک حمایت: https://reymit.ir/shahabsystem</string>
+    <string name="open_support">حمایت از توسعه‌دهنده</string>
 </resources>

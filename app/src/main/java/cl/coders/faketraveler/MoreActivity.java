@@ -56,7 +56,7 @@ public class MoreActivity extends AppCompatActivity {
             return WindowInsetsCompat.CONSUMED;
         });
 
-        loadRemoteBanner();
+        RemoteBannerLoader.load(this, findViewById(R.id.remote_banner), findViewById(R.id.remote_banner_title));
         Context context = getApplicationContext();
         SharedPreferences sharedPref = context.getSharedPreferences(sharedPrefKey, Context.MODE_PRIVATE);
 
@@ -270,46 +270,6 @@ public class MoreActivity extends AppCompatActivity {
     public void openDonation(View view) { openUrl("https://reymit.ir/shahabsystem"); }
     private void openUrl(String url) { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { Toast.makeText(this, "امکان بازکردن پیوند وجود ندارد", Toast.LENGTH_SHORT).show(); } }
 
-    private void loadRemoteBanner() {
-        WebView banner = findViewById(R.id.remote_banner);
-        TextView title = findViewById(R.id.remote_banner_title);
-        if (banner == null) return;
-        banner.setVisibility(View.GONE);
-        title.setVisibility(View.GONE);
-        new Thread(() -> {
-            HttpURLConnection configConnection = null;
-            HttpURLConnection bannerConnection = null;
-            try {
-                configConnection = (HttpURLConnection) new URL("https://raw.githubusercontent.com/shahabsystem/timegoo/main/timegoo-config.json").openConnection();
-                configConnection.setConnectTimeout(4500); configConnection.setReadTimeout(4500);
-                String configText = readResponse(configConnection);
-                JSONObject config = new JSONObject(configText);
-                boolean enabled = config.optBoolean("enabled", config.optBoolean("active", false));
-                if (!enabled) return;
-                bannerConnection = (HttpURLConnection) new URL("https://raw.githubusercontent.com/shahabsystem/timegoo/main/banner.html").openConnection();
-                bannerConnection.setConnectTimeout(4500); bannerConnection.setReadTimeout(4500);
-                String html = readResponse(bannerConnection);
-                runOnUiThread(() -> {
-                    banner.getSettings().setJavaScriptEnabled(false);
-                    banner.getSettings().setDomStorageEnabled(false);
-                    banner.loadDataWithBaseURL("https://raw.githubusercontent.com/shahabsystem/timegoo/main/", html, "text/html", "UTF-8", null);
-                    banner.setVisibility(View.VISIBLE); title.setVisibility(View.VISIBLE);
-                });
-            } catch (Exception ignored) {
-                runOnUiThread(() -> { banner.setVisibility(View.GONE); title.setVisibility(View.GONE); });
-            } finally {
-                if (configConnection != null) configConnection.disconnect();
-                if (bannerConnection != null) bannerConnection.disconnect();
-            }
-        }).start();
-    }
 
-    private String readResponse(HttpURLConnection connection) throws Exception {
-        try (InputStream in = connection.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[4096]; int count;
-            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
-            return out.toString(StandardCharsets.UTF_8.name());
-        }
-    }
 
 }

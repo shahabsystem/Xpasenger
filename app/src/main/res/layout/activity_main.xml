@@ -66,6 +66,22 @@
     <WebView
         android:id="@+id/webView0"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_weight="2" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/main_banner_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="4dp"
+        android:text="@string/banner_title"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/main_banner"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:visibility="gone" />
 </androidx.appcompat.widget.LinearLayoutCompat>
